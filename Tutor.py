@@ -1,6 +1,14 @@
 import csv
 from datetime import datetime
 from dataclasses import dataclass, field
+import pandas as pd
+
+sheet_id = "1tgfsvlWlkrG5AFyz-wEOAKoN5qLzoDr2nm1yvFGbJo0"
+sheet_name = "Sheet1" 
+url = f"https://google.com{sheet_id}/gviz/tq?tqx=out:csv&sheet={sheet_name}"
+
+df = pd.read_csv(url)
+print(df.head())
 
 class Tutor:
     def __init__(self, name, email, availableDay, available_startTime, available_endTime, first_language):
