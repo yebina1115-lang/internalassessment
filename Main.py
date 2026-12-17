@@ -3,7 +3,7 @@ from Tutor import Tutor
 from Tutee import Tutee
 import pandas as pd
 
-def read_tutees(sheet_id, sheet_name= "Sheet1"):
+def read_tutees(sheet_id, sheet_name= "Sheet2"):
     tutee_list = []
     url = f"https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:csv&sheet={sheet_name}"
     df = pd.read_csv(url).fillna("")
@@ -70,4 +70,5 @@ def print_tutor(people_list):
 def main():
     tutor_list = read_tutors("1tgfsvlWlkrG5AFyz-wEOAKoN5qLzoDr2nm1yvFGbJo0")
     print_tutor(tutor_list)
+    tutee_list = read_tutees("1tgfsvlWlkrG5AFyz-wEOAKoN5qLzoDr2nm1yvFGbJo0")
 main()
