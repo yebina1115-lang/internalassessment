@@ -3,13 +3,6 @@ from datetime import datetime
 from dataclasses import dataclass, field
 import pandas as pd
 
-sheet_id = "1tgfsvlWlkrG5AFyz-wEOAKoN5qLzoDr2nm1yvFGbJo0"
-sheet_name = "Sheet1" 
-url = f"https://google.com{sheet_id}/gviz/tq?tqx=out:csv&sheet={sheet_name}"
-
-df = pd.read_csv(url)
-print(df.head())
-
 class Tutor:
     def __init__(self, name, email, availableDay, available_startTime, available_endTime, first_language):
         self.name = name
@@ -19,20 +12,20 @@ class Tutor:
         self.available_startTime = available_startTime
         self.first_language = first_language
     
-    def read_tutors(filename):
+    def read_tutors(sheet_id, sheet_name= "Sheet1"):
         tutor_list = []
-        with open(filename, "r", newline="", encoding="utf-8-sig") as file:
-            reader = csv.DictReader(file)
-            for row in reader:
-                availability = Tutor.extract_availability(row)
-                tutor = Tutor(
-                    name=row["1. Name"],
-                    email=row["2. Email"],
-                    availableDay=availability[0],
-                    available_startTime=availability[1],
-                    available_endTime=availability[2],
-                    first_language=row["3. Language spoken other than English"]
-                )
+        url = f"https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:csv&sheet={sheet_name}"
+        df = pd.read_csv(url).fillna("")
+        for row in df.to_dict(orient="records"):
+            availability = Tutor.extract_availability(row)
+            tutor = Tutor(
+                name=row["1. Name"],
+                email=row["2. Email"],
+                availableDay=availability[0],
+                available_startTime=availability[1],
+                available_endTime=availability[2],
+                first_language=row["3. Language spoken other than English"]
+            )
                 
         return tutor_list
         
