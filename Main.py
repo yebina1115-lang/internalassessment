@@ -1,6 +1,7 @@
 import csv
 from Tutor import Tutor
 from Tutee import Tutee
+from Match import Match
 import pandas as pd
 
 def read_tutees(sheet_id, sheet_name= "Sheet2"):
@@ -68,7 +69,15 @@ def print_tutor(people_list):
                 )   
     
 def main():
+    match = Match(
+                tutor_list=read_tutors("1tgfsvlWlkrG5AFyz-wEOAKoN5qLzoDr2nm1yvFGbJo0")
+                tutee_list=read_tutees("1tgfsvlWlkrG5AFyz-wEOAKoN5qLzoDr2nm1yvFGbJo0")
+                max_tutees =3
+            )
     tutor_list = read_tutors("1tgfsvlWlkrG5AFyz-wEOAKoN5qLzoDr2nm1yvFGbJo0")
     print_tutor(tutor_list)
     tutee_list = read_tutees("1tgfsvlWlkrG5AFyz-wEOAKoN5qLzoDr2nm1yvFGbJo0")
+    print(
+        Match.final_matching(match)
+    )
 main()
