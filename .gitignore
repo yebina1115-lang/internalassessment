@@ -223,3 +223,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+token.json
+credentials.json
+.venv/
+__pycache__/
+.env

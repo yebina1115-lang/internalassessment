@@ -79,12 +79,12 @@ class Match:
                 assignment = Assignment(
                     tutor=tutor,
                     tutee=tutee,
-                    scheduleDay=tutor_day,
+                    scheduledDay=tutor_day,
                     scheduled_startTime=start_time.strftime("%I:%M %p"),
                     scheduled_endTime=end_time.strftime("%I:%M %p"),
                 )
                 self.final_assignments.append(assignment)
-                tutor_count[tutor]+= 1,
+                tutor_count[tutor] += 1
                 assigned = True
                 break
             
@@ -94,7 +94,7 @@ class Match:
         self.identify_unmatched()
         return self.final_assignments
     
-    def identify_matching(self):
+    def identify_unmatched(self):
         assigned_tutees = {a.tutee for a in self.final_assignments}
         self.unmatched_tutees = [
             tutee for tutee in self.tutee_list if tutee not in assigned_tutees
@@ -111,7 +111,7 @@ class Match:
             self.matched_results[tutee] = [
                 m for m in self.matched_results[tutee]if m[0] != tutor
             ]
-        self.identity_unmatched()
+        self.identify_unmatched()
         
         
                 
